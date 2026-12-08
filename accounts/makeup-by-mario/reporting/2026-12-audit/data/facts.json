@@ -491,115 +491,115 @@
 },
 {
 "key": "campaign_rev_30d",
-"value": 2673394,
-"display": "$2.67M",
+"value": 773916,
+"display": "$774K",
 "label": "Campaign revenue (Klaviyo report)",
-"source": "get_campaign_report, Nov 8 \u2013 Dec 7, 2026; send-time based"
+"source": "get_campaign_report by campaign and channel, Nov 8 \u2013 Dec 7, 2026; send-time based"
 },
 {
 "key": "campaign_recipients_30d",
-"value": 29351799,
-"display": "29.4M",
-"label": "Campaign messages sent",
-"source": "Nov 8 \u2013 Dec 7, 2026"
+"value": 11551744,
+"display": "11.55M",
+"label": "Campaign messages delivered",
+"source": "get_campaign_report by campaign and channel, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "camp_open",
-"value": 46.1,
-"display": "46.1%",
+"value": 44.104,
+"display": "44.1%",
 "label": "Email campaign open rate",
-"source": "recipient-weighted, Nov 8 \u2013 Dec 7, 2026"
+"source": "recipient-weighted per campaign, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "camp_click",
-"value": 0.68,
-"display": "0.68%",
+"value": 0.527,
+"display": "0.53%",
 "label": "Email campaign click rate",
-"source": "recipient-weighted, Nov 8 \u2013 Dec 7, 2026"
+"source": "recipient-weighted per campaign, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "camp_unsub",
-"value": 0.15,
-"display": "0.15%",
+"value": 0.136,
+"display": "0.14%",
 "label": "Email campaign unsubscribe rate",
-"source": "Nov 8 \u2013 Dec 7, 2026"
+"source": "recipient-weighted per campaign, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "camp_bounce",
-"value": 0.39,
-"display": "0.39%",
+"value": 0.455,
+"display": "0.46%",
 "label": "Email campaign bounce rate",
-"source": "Nov 8 \u2013 Dec 7, 2026"
+"source": "recipient-weighted per campaign, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "camp_spam",
-"value": 0.006,
-"display": "0.006%",
+"value": 0.005,
+"display": "0.005%",
 "label": "Email campaign spam rate",
-"source": "Nov 8 \u2013 Dec 7, 2026"
+"source": "recipient-weighted per campaign, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "sms_click",
 "value": 1.82,
 "display": "1.8%",
 "label": "SMS campaign click rate",
-"source": "Nov 8 \u2013 Dec 7, 2026"
+"source": "recipient-weighted per campaign, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "sms_campaign_rev",
 "value": 31763,
 "display": "$32K",
-"label": "SMS campaign revenue (report)",
-"source": "Nov 8 \u2013 Dec 7, 2026"
+"label": "SMS campaign revenue",
+"source": "get_campaign_report, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "largest_send",
-"value": 2712403,
-"display": "2.71M",
+"value": 691414,
+"display": "691K",
 "label": "Largest email send",
-"source": "BFCM Day 9 AM, Nov 30"
+"source": "BFCM Day 9 AM, Nov 30; per-campaign recipients"
 },
 {
 "key": "median_send",
-"value": 754522,
-"display": "755K",
+"value": 327603,
+"display": "328K",
 "label": "Typical email send",
-"source": "median of 29 email campaigns"
+"source": "median of 29 email campaigns, per-campaign recipients"
 },
 {
 "key": "top_campaign_rev",
-"value": 418240,
-"display": "$418K",
-"label": "Top campaign: BFCM Day 1 AM",
-"source": "Nov 22, 2.62M recipients"
+"value": 153699,
+"display": "$154K",
+"label": "Top campaign: BFCM Loyalty Early Access Day 1 AM",
+"source": "Nov 21, 551,261 recipients"
 },
 {
 "key": "top_campaign_rpr",
-"value": 0.16,
-"display": "$0.16",
-"label": "Revenue per recipient, Day 1 AM",
-"source": "Nov 22"
+"value": 0.279,
+"display": "$0.28",
+"label": "Revenue per recipient, top campaign",
+"source": "Loyalty Early Access Day 1 AM"
 },
 {
 "key": "loyalty_ea_rev",
-"value": 305212,
-"display": "$305K",
+"value": 153699,
+"display": "$154K",
 "label": "Loyalty early access, Day 1 AM",
-"source": "Nov 21, 910K recipients"
+"source": "Nov 21, 551,261 recipients"
 },
 {
 "key": "loyalty_ea_rpr",
-"value": 0.34,
-"display": "$0.34",
+"value": 0.279,
+"display": "$0.28",
 "label": "Revenue per recipient, loyalty early access",
-"source": "Nov 21"
+"source": "Loyalty Early Access Day 1 AM"
 },
 {
 "key": "np_recipients",
 "value": 9639779,
 "display": "9.6M",
-"label": "Messages to 180\u2013365 day non-purchaser tiers",
-"source": "campaign audience rows, Nov 8 \u2013 Dec 7, 2026"
+"label": "Messages to the three deep non-purchaser tiers (audience rows; the tiers overlap, so one person can be counted up to three times)",
+"source": "campaign audience rows 180d+270d+365d, Nov 8 \u2013 Dec 7, 2026"
 },
 {
 "key": "np_rev",
@@ -708,17 +708,17 @@
 },
 {
 "key": "draft_flow_rev_12m",
-"value": 35885,
+"value": 36275,
 "display": "$36K",
-"label": "Earned in 12 months by automations now in draft (excluding retired [OLD] copies)",
-"source": "4 flows: back in stock, site abandonment, launch tease; get_flow_report + get_flows"
+"label": "Earned in 12 months by automations now in draft, excluding retired [OLD] copies",
+"source": "5 flow/channel rows with \u22651,000 recipients in flows_12m; get_flow_report + get_flows status"
 },
 {
 "key": "draft_flow_count",
-"value": 4,
-"display": "4",
-"label": "Draft automations that earned \u2265$1K in 12 months, not superseded",
-"source": "get_flow_report + get_flows"
+"value": 5,
+"display": "5",
+"label": "Draft automations (rows) that earned in 12 months, not superseded",
+"source": "flows_12m rows with status draft and no [OLD]"
 },
 {
 "key": "bis_rev_12m",
@@ -820,10 +820,10 @@
 },
 {
 "key": "busiest_month",
-"value": "2026-03",
-"display": "Mar 2026",
-"label": "Busiest campaign month",
-"source": "41 sends"
+"value": "2026-03,2026-11",
+"display": "March and November 2026",
+"label": "Busiest campaign months (tied)",
+"source": "41 sends each; get_campaign_report by send month"
 },
 {
 "key": "busiest_month_sends",
@@ -873,5 +873,47 @@
 "display": "Dec 8, 2025 \u2013 Dec 7, 2026",
 "label": "Twelve-month window",
 "source": "get_flow_report / get_campaign_report timeframe; send-time based"
+},
+{
+"key": "day1_rev",
+"value": 59012,
+"display": "$59K",
+"label": "Sitewide Day 1 AM send",
+"source": "Nov 22, 673,032 recipients"
+},
+{
+"key": "day1_rpr",
+"value": 0.088,
+"display": "$0.09",
+"label": "Revenue per recipient, sitewide Day 1 AM",
+"source": "BFCM Day 1 AM"
+},
+{
+"key": "day1_recipients",
+"value": 673032,
+"display": "673K",
+"label": "Recipients, sitewide Day 1 AM",
+"source": "BFCM Day 1 AM, Nov 22"
+},
+{
+"key": "lea_recipients",
+"value": 551261,
+"display": "551K",
+"label": "Recipients, loyalty early access Day 1 AM",
+"source": "Nov 21"
+},
+{
+"key": "np365_recipients",
+"value": 2114673,
+"display": "2.11M",
+"label": "Messages to the 365-day non-purchaser tier alone",
+"source": "campaign audience row, 9 campaigns, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "np365_rev",
+"value": 60472,
+"display": "$60K",
+"label": "Revenue from the 365-day non-purchaser tier",
+"source": "Nov 8 \u2013 Dec 7, 2026"
 }
 ]

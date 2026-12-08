@@ -19,23 +19,22 @@ Standard window: **Nov 8 – Dec 7, 2026** (30 complete days ending yesterday). 
 | Trailing 12 months attributed | $5,021,743 (22.4%) | monthly by channel | Dec 2025–Nov 2026 | email $4.69M, SMS $328K |
 | Best attributed month | Feb 2026, 35.1% | monthly | — | Jun 2026 27.9%; Aug–Sep 2026 16.6% |
 | Active profiles | 965,059 of 970,000 plan cap (99.5%) | get_billing_usage `active_profiles` | at 2026-12-08 | |
-| New email subscribers Nov 2026 | 47,769 | Subscribed to Email Marketing `SYEG9W` unique | Nov 2026 | 15,457 unsubscribes same month |
 | New SMS subscribers by month | 2,003 … 2,662 (Nov) | `VnRMUF` unique | Dec 2025–Nov 2026 | Aug 2026 low of 581 |
 | Flow revenue (90d, all flows, Klaviyo report) | $667,757 on 966,461 recipients | get_flow_report | Sep 9–Dec 7 | 146 message rows, 44 flow/channel groups; send-time based, not comparable to headline |
 | Welcome Series (2025 ReVamp) email | $422,663, 178,996 recipients, RPR $2.36, open 51.2%, click 6.1%, unsub 0.84% | flow report | 90d | 63% of all flow revenue |
 | Abandoned Checkout New (2025 ReVamp) email | $35,763, 32,507 recipients, bounce 3.39% (msg RuGexm 7.82% on 12,197) | flow report | 90d | bounce outlier |
 | Post-Purchase email | $14,464 on 143,509 recipients, open 24.6%, RPR $0.10 | flow report | 90d | |
 | Customer Winback (Ground) email | $1,299 on 176,991 recipients, RPR $0.01, click 0.15% | flow report | 90d | largest-volume lowest-yield flow |
-| Campaigns sent | 40 (29 email, 11 SMS) | get_campaign_report | Nov 8–Dec 7 | 346 audience rows |
-| Campaign revenue (report) | $2,673,394 (email $2.64M, SMS $32K) on 29.4M recipients | get_campaign_report | Nov 8–Dec 7 | send-time based |
-| Email campaign weighted rates | open 46.1%, click 0.68%, unsub 0.15%, bounce 0.39%, spam 0.006% | recipient-weighted | Nov 8–Dec 7 | click below 1.2% benchmark |
-| SMS campaign weighted rates | click 1.82%, unsub 0.31% | recipient-weighted | Nov 8–Dec 7 | 11 sends, 459K recipients |
-| Largest email send | 2,712,403 (BFCM Day 9 AM); median 754,522; smallest 38,237 | campaign report | Nov 8–Dec 7 | |
-| Top campaign | BFCM Day 1 AM, $418,240, 2.62M recipients, RPR $0.16 | campaign report | Nov 22 | |
-| Loyalty Early Access Day 1 AM | $305,212 on 910,204, RPR $0.34, click 1.07% | campaign report | Nov 21 | best RPR of the big sends |
+| Campaigns sent | 40 (29 email, 11 SMS) | get_campaign_report by campaign_id + send_channel (re-pulled after QA; the first pull was grouped by included audience, 346 rows, and summing those overcounted every send) | Nov 8–Dec 7 | |
+| Campaign revenue (report) | $773,916 (email $742K, SMS $32K) on 11,551,744 recipients | get_campaign_report per campaign | Nov 8–Dec 7 | send-time based; superseded $2,673,394 / 29.4M, which were audience-row sums |
+| Email campaign weighted rates | open 44.1%, click 0.53%, unsub 0.14%, bounce 0.46%, spam 0.005% | recipient-weighted per campaign | Nov 8–Dec 7 | click below 1.2% benchmark; audience-row weighting gave 46.1% / 0.68% |
+| SMS campaign weighted rates | click 1.82%, unsub 0.31%; $31,763 | recipient-weighted per campaign | Nov 8–Dec 7 | 11 sends |
+| Largest email send | 691,414 (BFCM Day 9 AM); median 327,603; smallest 38,237 | campaign report per campaign | Nov 8–Dec 7 | the account has 965,059 active profiles, so the earlier 2.71M was impossible |
+| Top campaign | BFCM Loyalty Early Access Day 1 AM, $153,699 on 551,261, RPR $0.28, click 0.95% | campaign report per campaign | Nov 21 | sitewide Day 1 AM: $59,012 on 673,032, RPR $0.09 |
+| Creatives, per-campaign figures | Day 1 AM $59,012 / 673,032; Loyalty EA Day 1 AM $153,699 / 551,261; Day 6 AM $36,058 / 683,985; Ethereal Duo $9,063 / 429,331 (Nov 10); Day 5 AM note from Mario $30,694 / 324,161 | campaign report per campaign | Nov 8–Dec 7 | |
 | Audience reuse | 90d Engaged Purchaser/Non-Purchaser in 25 of 40 campaigns; 180d/270d/30d tiers in 23 | campaign audiences | Nov 8–Dec 7 | |
 | Exclusions | Re-Sellers in 40/40, Quebec 36, Fake Emails 32, MBM staff 29, Placed Order 7d 26 | campaign audiences | Nov 8–Dec 7 | consistent |
-| Non-purchaser tiers | 180d NP 4.21M recipients → RPR $0.03; 270d NP 3.31M → $0.02; 365d NP 2.11M → $0.03 | per-audience email rows | Nov 8–Dec 7 | ~12M recipient-sends for $290K |
+| Non-purchaser tiers | 180d NP 4.21M recipients → RPR $0.03; 270d NP 3.31M → $0.02; 365d NP 2.11M → $0.03 ($60,472) | per-audience email rows | Nov 8–Dec 7 | the tiers nest, so the 9.64M sum counts one person up to three times; cite the 365d tier alone for volume |
 | Purchaser / loyalty tiers | RFM Champions RPR $0.40; Loyalty (Subscribed) $0.23; 180d P $0.24; 90d P $0.21 | per-audience email rows | Nov 8–Dec 7 | |
 | Checkout tracking sources (8 weeks Oct 5–Nov 29) | Shopify Started Checkout 101,439; Ground Checkout Started 181,871 (1.79×); Triple Whale 128,286 (1.26×) | query_metric_aggregates weekly | Oct 5–Nov 29 | three parallel sources; API Started Checkout `XySdJZ` = 0 |
 | Forms (last 30 days) | W8jDZh (Exclusive Kits mobile) 4.4% of 88,645 views; Yx69LH (BFCM mobile) 9.5%; WKVBz5 (Holiday mobile) 9.0% | query_form_values + get_forms | last 30d | Kits/BFCM forms now `draft`; Holiday forms live since Dec 5 |

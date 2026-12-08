@@ -14,6 +14,18 @@ shared with the prospect.
 | Datasets | [`data/`](data/) | the files uploaded to the artifact (facts, monthly, daily, tracking, flows, welcome, audiences, top_campaigns, creatives, and the twelve-month extension: flows_12m, campaigns_monthly, top_campaigns_12m) |
 | Campaign creatives | [`creatives/`](creatives/) | five 800×1000 Klaviyo template thumbnails, captured 2026-12-08 (see `data/creatives.json` for send time, template id and template updated time) |
 
+## QA pass (2026-12-08)
+
+A fresh agent reviewed the artifact after the twelve-month extension. Its
+blocker: the 30-day campaign report had been grouped by included audience and
+summed, overcounting recipients and revenue (a 2.7M send in a 965K-profile
+account). Re-pulled per campaign and channel: 40 campaigns, 11.55M recipients,
+$774K, open 44.1%, click 0.53%. Also fixed: nested non-purchaser tiers no longer
+summed as one volume; daily chart share axis; live-plus-draft rows no longer
+greyed; seven prose claims the data contradicted; two framing lines; window
+labels on the opportunity cards. Left as nits: tab panels lack role=tabpanel;
+welcome chart axis thins at 400 px.
+
 ## Window and method
 
 Standard window Nov 8 – Dec 7, 2026 (30 complete days, account timezone

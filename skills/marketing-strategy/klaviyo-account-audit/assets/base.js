@@ -7,7 +7,7 @@
    data-set/data-target), stage steps (.au-step / .au-panel), and the opportunity
    filter (.au-filter). The page's app.js registers its charts with dash.draw and
    may set AU.onStage = ['chartId', ...] for draws to refresh when a stage opens.
-   Derived from the MAC Collection audit (December 2026). */
+   Shared runtime for ECD audit dashboards. */
 const M = window.AU = {salesMode: 'both', sessMode: 'sessions', audMode: 'click_rate'};
 const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: no-preference)') : null;
 M.motion = !!(mq && mq.matches);

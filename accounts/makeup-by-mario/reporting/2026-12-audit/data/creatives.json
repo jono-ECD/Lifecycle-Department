@@ -10,11 +10,11 @@
 "route": "thumbnail",
 "captured_at": "2026-12-08T16:59:00Z",
 "url": "/_blob/8a37d1f0ade76f9860d162239cfeeb23",
-"revenue": 418240.04,
-"revenue_d": "$418K",
-"recipients": 2622385,
-"recipients_d": "2.62M",
-"click_rate": 0.92
+"revenue": 59012.39,
+"revenue_d": "$59K",
+"recipients": 673032,
+"recipients_d": "673,032",
+"click_rate": 0.6
 },
 {
 "id": "loyalty-early-access",
@@ -27,11 +27,11 @@
 "route": "thumbnail",
 "captured_at": "2026-12-08T16:59:00Z",
 "url": "/_blob/1e32df884f6e61012c48a09d7893977f",
-"revenue": 305211.8,
-"revenue_d": "$305K",
-"recipients": 910204,
-"recipients_d": "910K",
-"click_rate": 1.08
+"revenue": 153698.86,
+"revenue_d": "$154K",
+"recipients": 551261,
+"recipients_d": "551,261",
+"click_rate": 0.95
 },
 {
 "id": "bfcm-day6-am",
@@ -44,11 +44,11 @@
 "route": "thumbnail",
 "captured_at": "2026-12-08T16:59:00Z",
 "url": "/_blob/f40c3faf93156c3ee9aaa07f48a0b449",
-"revenue": 268531.36,
-"revenue_d": "$269K",
-"recipients": 2679962,
-"recipients_d": "2.68M",
-"click_rate": 0.42
+"revenue": 36058.39,
+"revenue_d": "$36K",
+"recipients": 683985,
+"recipients_d": "683,985",
+"click_rate": 0.27
 },
 {
 "id": "ethereal-duo",
@@ -61,11 +61,11 @@
 "route": "thumbnail",
 "captured_at": "2026-12-08T16:59:00Z",
 "url": "/_blob/9b76698f6b54ad79a0f8d685fcb82adc",
-"revenue": null,
-"revenue_d": "see report",
-"recipients": null,
-"recipients_d": "",
-"click_rate": null
+"revenue": 9062.91,
+"revenue_d": "$9,063",
+"recipients": 429331,
+"recipients_d": "429,331",
+"click_rate": 0.67
 },
 {
 "id": "note-from-mario",
@@ -78,10 +78,10 @@
 "route": "thumbnail",
 "captured_at": "2026-12-08T16:59:00Z",
 "url": "/_blob/46c4a2ed38639c23644706db794bda63",
-"revenue": 128903.18,
-"revenue_d": "$129K",
-"recipients": 686666,
-"recipients_d": "687K",
-"click_rate": 0.31
+"revenue": 30694.08,
+"revenue_d": "$31K",
+"recipients": 324161,
+"recipients_d": "324,161",
+"click_rate": 0.21
 }
 ]

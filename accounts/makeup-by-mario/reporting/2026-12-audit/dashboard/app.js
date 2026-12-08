@@ -36,9 +36,9 @@ dash.draw('dailyChart', (el) => {
   const f = A.frame(el, 320, {t: 14, r: 40, b: 30, l: 54});
   const x = d3.scaleBand().domain(d.map((e) => e.day)).range([0, f.iw]).padding(0.2);
   const y = d3.scaleLinear().domain([0, (d3.max(d, (e) => e.total) || 1) * 1.08]).nice().range([f.ih, 0]);
-  const ys = d3.scaleLinear().domain([0, 0.5]).range([f.ih, 0]);
+  const ys = d3.scaleLinear().domain([0, Math.max(0.5, d3.max(d, (e) => e.share) || 0)]).nice().range([f.ih, 0]);
   A.axes(f, x, y, A.money, A.day);
-  f.g.append('g').attr('class', 'au-ax').selectAll('text').data([0, 0.25, 0.5]).join('text').attr('x', f.iw + 8).attr('y', (v) => ys(v)).attr('dy', '0.32em').text(d3.format('.0%'));
+  f.g.append('g').attr('class', 'au-ax').selectAll('text').data(ys.ticks(3)).join('text').attr('x', f.iw + 8).attr('y', (v) => ys(v)).attr('dy', '0.32em').text(d3.format('.0%'));
   A.grow(f.g.append('g').selectAll('rect').data(d).join('rect').attr('x', (e) => x(e.day)).attr('width', x.bandwidth()).attr('rx', 2).attr('fill', A.C.lav), (e) => y(e.total), (e) => f.ih - y(e.total), f.ih, play);
   A.grow(f.g.append('g').selectAll('rect').data(d).join('rect').attr('x', (e) => x(e.day)).attr('width', x.bandwidth()).attr('rx', 2).attr('fill', A.C.blue), (e) => y(e.att), (e) => f.ih - y(e.att), f.ih, play);
   const xc = (e) => x(e.day) + x.bandwidth() / 2;
@@ -125,11 +125,11 @@ dash.draw('welcomeChart', (el) => {
 dash.draw('flowsBody', (el) => {
   const r = A.rows(A.flowWin === '12m' ? 'flows_12m' : 'flows'); el.replaceChildren(); if (!r) return;
   r.filter((x) => +x.recipients >= 1000).forEach((x) => {
-    const tr = document.createElement('tr'); if (x.status !== 'live') tr.className = 'draft';
+    const tr = document.createElement('tr'); if (x.status === 'draft') tr.className = 'draft';
     const cells = [x.flow, null, x.stage, x.channel, x.recipients_d, x.channel === 'sms' ? '\u2014' : A.pct(+x.open_rate), (+x.click_rate).toFixed(2) + '%', (+x.unsub_rate).toFixed(2) + '%', (+x.bounce_rate).toFixed(2) + '%', A.int(+x.buyers), x.revenue_d, '$' + (+x.rpr).toFixed(2)];
     cells.forEach((v, i) => {
       const td = document.createElement('td');
-      if (i === 1) { const s = document.createElement('span'); s.className = 'au-pill' + (x.status !== 'live' ? ' draft' : ''); s.textContent = x.status; td.append(s); } else td.textContent = v;
+      if (i === 1) { const s = document.createElement('span'); s.className = 'au-pill' + (x.status === 'draft' ? ' draft' : ''); s.textContent = x.status; td.append(s); } else td.textContent = v;
       tr.append(td);
     });
     el.append(tr);
