@@ -134,6 +134,7 @@
     <p class="au-eyebrow rv">04 · The journey</p>
     <h2 class="rv" id="journey-title">One automation earns most of the money; the rest are <em>waiting</em></h2>
     <p class="au-lede rv">In the last 90 days automations earned <b data-draw="fact" data-key="flow_rev_90d" data-source="facts" data-field="display" data-where="key=flow_rev_90d">—</b> from <b data-draw="fact" data-key="flow_recipients_90d" data-source="facts" data-field="display" data-where="key=flow_recipients_90d">—</b> messages. The welcome series alone brought <b data-draw="fact" data-key="welcome_rev" data-source="facts" data-field="display" data-where="key=welcome_rev">—</b>, <b data-draw="fact" data-key="welcome_share" data-source="facts" data-field="display" data-where="key=welcome_share">—</b> of the total. Of <b data-draw="fact" data-key="flows_total" data-source="facts" data-field="display" data-where="key=flows_total">—</b> automations in the account, <b data-draw="fact" data-key="flows_live" data-source="facts" data-field="display" data-where="key=flows_live">—</b> are live and <b data-draw="fact" data-key="flows_draft" data-source="facts" data-field="display" data-where="key=flows_draft">—</b> are drafts.</p>
+    <p class="au-lede rv" style="margin-top:8px">Over the full twelve months (<b data-draw="fact" data-key="window_12m" data-source="facts" data-field="display" data-where="key=window_12m">—</b>) automations earned <b data-draw="fact" data-key="flow_rev_12m" data-source="facts" data-field="display" data-where="key=flow_rev_12m">—</b> from <b data-draw="fact" data-key="flow_recipients_12m" data-source="facts" data-field="display" data-where="key=flow_recipients_12m">—</b> messages, and the welcome series brought <b data-draw="fact" data-key="welcome_rev_12m" data-source="facts" data-field="display" data-where="key=welcome_rev_12m">—</b>, <b data-draw="fact" data-key="welcome_share_12m" data-source="facts" data-field="display" data-where="key=welcome_share_12m">—</b> of it. Four automations that earned <b data-draw="fact" data-key="draft_flow_rev_12m" data-source="facts" data-field="display" data-where="key=draft_flow_rev_12m">—</b> in the year now sit in draft, the back-in-stock flow among them at <b data-draw="fact" data-key="bis_rev_12m" data-source="facts" data-field="display" data-where="key=bis_rev_12m">—</b>; the retired copies of the checkout and cart flows earned another <b data-draw="fact" data-key="old_flow_rev_12m" data-source="facts" data-field="display" data-where="key=old_flow_rev_12m">—</b> before the 2025 rebuild replaced them.</p>
     <div class="au-steps rv" role="tablist" aria-label="Journey stages">
       <button type="button" class="au-step on" data-stage="signup" role="tab" aria-selected="true"><small>01</small><strong>Sign-up and welcome</strong></button>
       <button type="button" class="au-step" data-stage="browse" role="tab" aria-selected="false"><small>02</small><strong>Browse and cart</strong></button>
@@ -232,12 +233,17 @@
       </div>
     </div>
 
-    <h3 class="rv" style="margin-top:36px;font-size:1.5rem" id="flows-title">Every automation at a glance</h3>
-    <p class="au-lede rv" style="margin-top:8px">Flows that sent at least 1,000 messages in the last 90 days, by revenue. A flow appears once per channel. Status comes from the account on December 8.</p>
+    <div class="au-head rv" style="margin-top:36px;align-items:flex-end">
+      <div><h3 style="font-size:1.5rem" id="flows-title">Every automation at a glance</h3><p class="au-lede" style="margin-top:8px">Flows that sent at least 1,000 messages in the window, by revenue. A flow appears once per channel. Status comes from the account on December 8; retired copies carry [OLD] in their name.</p></div>
+      <div class="au-seg" data-set="flowWin" data-target="flowsBody" role="group" aria-label="Automation window">
+        <button type="button" class="on" data-val="90" aria-pressed="true">Last 90 days</button>
+        <button type="button" data-val="12m" aria-pressed="false">Twelve months</button>
+      </div>
+    </div>
     <div class="au-scroll rv">
       <table class="au-table" id="flows-table">
         <thead><tr><th>Automation</th><th>Status</th><th>Stage</th><th>Channel</th><th>Messages</th><th>Open</th><th>Click</th><th>Unsub</th><th>Bounce</th><th>Buyers</th><th>Revenue</th><th>Per recipient</th></tr></thead>
-        <tbody data-draw="flowsBody" data-source="flows"></tbody>
+        <tbody data-draw="flowsBody" data-source="flows flows_12m"></tbody>
       </table>
     </div>
   </div>
@@ -268,9 +274,25 @@
         <div class="au-plot short" data-draw="audChart" data-anim data-source="audiences" aria-label="Campaign results by audience in the window">—</div>
       </div>
       <div class="au-card au-chart rv" id="chart-top">
-        <div class="au-head"><div><h3>The sends that earned the most</h3></div></div>
-        <p>Top campaigns by revenue in the report. Loyalty early access returned <b data-draw="fact" data-key="loyalty_ea_rpr" data-source="facts" data-field="display" data-where="key=loyalty_ea_rpr">—</b> per email from under a million recipients; the sitewide Day 1 send returned <b data-draw="fact" data-key="top_campaign_rpr" data-source="facts" data-field="display" data-where="key=top_campaign_rpr">—</b> from 2.6 million.</p>
-        <div class="au-top" data-draw="topList" data-source="top_campaigns">—</div>
+        <div class="au-head"><div><h3>The sends that earned the most</h3></div>
+          <div class="au-seg" data-set="campWin" data-target="topList" role="group" aria-label="Campaign window">
+            <button type="button" class="on" data-val="30" aria-pressed="true">This window</button>
+            <button type="button" data-val="12m" aria-pressed="false">Twelve months</button>
+          </div></div>
+        <p>Top campaigns by revenue in the report; switch to the year to see February’s friends-and-family early access at the top, ahead of Black Friday. Loyalty early access returned <b data-draw="fact" data-key="loyalty_ea_rpr" data-source="facts" data-field="display" data-where="key=loyalty_ea_rpr">—</b> per email from under a million recipients; the sitewide Day 1 send returned <b data-draw="fact" data-key="top_campaign_rpr" data-source="facts" data-field="display" data-where="key=top_campaign_rpr">—</b> from 2.6 million.</p>
+        <div class="au-top" data-draw="topList" data-source="top_campaigns top_campaigns_12m">—</div>
+      </div>
+    </div>
+    <div class="au-grid two">
+      <div class="au-card au-chart rv" id="chart-cadence">
+        <div class="au-head"><div><h3>The year in campaigns: sends and clicks by month</h3></div></div>
+        <p><b data-draw="fact" data-key="campaigns_12m" data-source="facts" data-field="display" data-where="key=campaigns_12m">—</b> campaigns in twelve months, <b data-draw="fact" data-key="campaigns_email_12m" data-source="facts" data-field="display" data-where="key=campaigns_email_12m">—</b> by email and <b data-draw="fact" data-key="campaigns_sms_12m" data-source="facts" data-field="display" data-where="key=campaigns_sms_12m">—</b> by SMS, to <b data-draw="fact" data-key="campaign_recipients_12m" data-source="facts" data-field="display" data-where="key=campaign_recipients_12m">—</b> recipients. The busiest month was <b data-draw="fact" data-key="busiest_month" data-source="facts" data-field="display" data-where="key=busiest_month">—</b> with <b data-draw="fact" data-key="busiest_month_sends" data-source="facts" data-field="display" data-where="key=busiest_month_sends">—</b> sends; the quietest full month was <b data-draw="fact" data-key="quiet_month" data-source="facts" data-field="display" data-where="key=quiet_month">—</b> with <b data-draw="fact" data-key="quiet_month_sends" data-source="facts" data-field="display" data-where="key=quiet_month_sends">—</b>. Bars are sends, the line is the email click rate; both Decembers are partial months.</p>
+        <div class="au-plot short" data-draw="cadenceChart" data-anim data-source="campaigns_monthly" aria-label="Campaign sends per month with the email click rate">—</div>
+      </div>
+      <div class="au-card au-chart rv" id="card-year">
+        <div class="au-head"><div><h3>Twelve months against the thirty-day window</h3></div></div>
+        <p>The year’s campaign report shows <b data-draw="fact" data-key="campaign_rev_12m" data-source="facts" data-field="display" data-where="key=campaign_rev_12m">—</b> in campaign revenue, opens of <b data-draw="fact" data-key="camp_open_12m" data-source="facts" data-field="display" data-where="key=camp_open_12m">—</b> and clicks of <b data-draw="fact" data-key="camp_click_12m" data-source="facts" data-field="display" data-where="key=camp_click_12m">—</b>, so the window’s click rate is not a Black Friday effect: it is the year-round pattern. Unsubscribes of <b data-draw="fact" data-key="camp_unsub_12m" data-source="facts" data-field="display" data-where="key=camp_unsub_12m">—</b>, bounces of <b data-draw="fact" data-key="camp_bounce_12m" data-source="facts" data-field="display" data-where="key=camp_bounce_12m">—</b> and spam at <b data-draw="fact" data-key="camp_spam_12m" data-source="facts" data-field="display" data-where="key=camp_spam_12m">—</b> stay healthy across the year, and SMS campaigns click at <b data-draw="fact" data-key="sms_click_12m" data-source="facts" data-field="display" data-where="key=sms_click_12m">—</b>.</p>
+        <p>Three sale moments carry the year: friends and family in February, the summer sale in June and Black Friday in November. The best send of the year was the friends-and-family early access to loyalty members at <b data-draw="fact" data-key="top_campaign_12m_rev" data-source="facts" data-field="display" data-where="key=top_campaign_12m_rev">—</b>, <b data-draw="fact" data-key="top_campaign_12m_rpr" data-source="facts" data-field="display" data-where="key=top_campaign_12m_rpr">—</b> per email, the strongest return of any large send in the twelve months.</p>
       </div>
     </div>
     <h3 class="rv" style="margin-top:36px;font-size:1.5rem" id="creatives-title">The emails as they were sent</h3>

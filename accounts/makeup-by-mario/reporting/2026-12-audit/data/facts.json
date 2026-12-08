@@ -670,5 +670,208 @@
 "display": "8",
 "label": "Tracking sources feeding metrics",
 "source": "get_metrics: Shopify, API/Ground, Octane AI, Recharge, Triple Whale, Typeform, Meta Ads, Klaviyo"
+},
+{
+"key": "flow_rev_12m",
+"value": 2185088.57,
+"display": "$2.19M",
+"label": "Flow revenue, 12 months",
+"source": "get_flow_report, Dec 8, 2025 \u2013 Dec 7, 2026; send-time based"
+},
+{
+"key": "flow_recipients_12m",
+"value": 2943210,
+"display": "2,943,210",
+"label": "Flow messages delivered, 12 months",
+"source": "get_flow_report, Dec 8, 2025 \u2013 Dec 7, 2026"
+},
+{
+"key": "welcome_rev_12m",
+"value": 1230386.78,
+"display": "$1.23M",
+"label": "Welcome series revenue, 12 months",
+"source": "get_flow_report, email welcome series only"
+},
+{
+"key": "welcome_share_12m",
+"value": 56.3,
+"display": "56%",
+"label": "Of all flow revenue, 12 months",
+"source": "$1.23M \u00f7 $2.19M"
+},
+{
+"key": "welcome_rpr_12m",
+"value": 2.371,
+"display": "$2.37",
+"label": "Welcome series revenue per recipient, 12 months",
+"source": "518,921 recipients"
+},
+{
+"key": "draft_flow_rev_12m",
+"value": 35885,
+"display": "$36K",
+"label": "Earned in 12 months by automations now in draft (excluding retired [OLD] copies)",
+"source": "4 flows: back in stock, site abandonment, launch tease; get_flow_report + get_flows"
+},
+{
+"key": "draft_flow_count",
+"value": 4,
+"display": "4",
+"label": "Draft automations that earned \u2265$1K in 12 months, not superseded",
+"source": "get_flow_report + get_flows"
+},
+{
+"key": "bis_rev_12m",
+"value": 23261,
+"display": "$23K",
+"label": "Back in stock flow, 12 months, now in draft",
+"source": "6,441 recipients, 11.1% click"
+},
+{
+"key": "bis_rpr_12m",
+"value": 3.611,
+"display": "$3.61",
+"label": "Back in stock revenue per recipient, 12 months",
+"source": "get_flow_report"
+},
+{
+"key": "campaigns_12m",
+"value": 235,
+"display": "235",
+"label": "Campaigns sent, 12 months",
+"source": "get_campaign_report, Dec 8, 2025 \u2013 Dec 7, 2026"
+},
+{
+"key": "campaigns_email_12m",
+"value": 188,
+"display": "188",
+"label": "Email campaigns, 12 months",
+"source": "get_campaign_report"
+},
+{
+"key": "campaigns_sms_12m",
+"value": 47,
+"display": "47",
+"label": "SMS campaigns, 12 months",
+"source": "get_campaign_report"
+},
+{
+"key": "campaign_rev_12m",
+"value": 2670126,
+"display": "$2.67M",
+"label": "Campaign revenue, 12 months (Klaviyo report)",
+"source": "get_campaign_report, Dec 8, 2025 \u2013 Dec 7, 2026; send-time based"
+},
+{
+"key": "campaign_recipients_12m",
+"value": 57495026,
+"display": "57.5M",
+"label": "Campaign messages delivered, 12 months",
+"source": "get_campaign_report"
+},
+{
+"key": "camp_open_12m",
+"value": 46.43,
+"display": "46.4%",
+"label": "Email campaign open rate, 12 months",
+"source": "recipient-weighted"
+},
+{
+"key": "camp_click_12m",
+"value": 0.552,
+"display": "0.55%",
+"label": "Email campaign click rate, 12 months",
+"source": "recipient-weighted"
+},
+{
+"key": "camp_unsub_12m",
+"value": 0.164,
+"display": "0.16%",
+"label": "Email campaign unsubscribe rate, 12 months",
+"source": "recipient-weighted"
+},
+{
+"key": "camp_bounce_12m",
+"value": 0.382,
+"display": "0.38%",
+"label": "Email campaign bounce rate, 12 months",
+"source": "recipient-weighted"
+},
+{
+"key": "camp_spam_12m",
+"value": 0.011,
+"display": "0.011%",
+"label": "Email campaign spam rate, 12 months",
+"source": "recipient-weighted"
+},
+{
+"key": "sms_click_12m",
+"value": 2.526,
+"display": "2.5%",
+"label": "SMS campaign click rate, 12 months",
+"source": "recipient-weighted"
+},
+{
+"key": "sms_campaign_rev_12m",
+"value": 137561,
+"display": "$138K",
+"label": "SMS campaign revenue, 12 months",
+"source": "get_campaign_report"
+},
+{
+"key": "busiest_month",
+"value": "2026-03",
+"display": "Mar 2026",
+"label": "Busiest campaign month",
+"source": "41 sends"
+},
+{
+"key": "busiest_month_sends",
+"value": 41,
+"display": "41",
+"label": "Sends in the busiest month",
+"source": "get_campaign_report"
+},
+{
+"key": "quiet_month",
+"value": "2026-09",
+"display": "Sep 2026",
+"label": "Quietest campaign month",
+"source": "7 sends; Dec 2026 excluded (7 days)"
+},
+{
+"key": "quiet_month_sends",
+"value": 7,
+"display": "7",
+"label": "Sends in the quietest month",
+"source": "get_campaign_report; Dec 2026 excluded (7 days)"
+},
+{
+"key": "top_campaign_12m_rev",
+"value": 154826,
+"display": "$155K",
+"label": "Top campaign of the year: F&F early access, loyalty members",
+"source": "Feb 27, 2026; 310K recipients; get_campaign_report"
+},
+{
+"key": "top_campaign_12m_rpr",
+"value": 0.499,
+"display": "$0.50",
+"label": "Revenue per recipient, top campaign of the year",
+"source": "get_campaign_report"
+},
+{
+"key": "old_flow_rev_12m",
+"value": 120941,
+"display": "$121K",
+"label": "Earned in 12 months by retired [OLD] checkout/cart copies before the 2025 ReVamp replaced them",
+"source": "6 flows tagged [OLD], all draft now; get_flow_report"
+},
+{
+"key": "window_12m",
+"value": 0,
+"display": "Dec 8, 2025 \u2013 Dec 7, 2026",
+"label": "Twelve-month window",
+"source": "get_flow_report / get_campaign_report timeframe; send-time based"
 }
 ]

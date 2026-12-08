@@ -1,6 +1,9 @@
 /* app.js — Makeup By Mario audit charts. Loads after base.js (window.AU). */
 const A = window.AU;
 A.audMode = 'rpr';
+A.flowWin = '90';
+A.campWin = '30';
+A.BENCH_CLICK = 1.2;
 A.onStage = ['welcomeChart'];
 A.pct = (v) => (Math.round(v * 10) / 10) + '%';
 
@@ -120,7 +123,7 @@ dash.draw('welcomeChart', (el) => {
 
 /* 04 · the automations table */
 dash.draw('flowsBody', (el) => {
-  const r = A.rows('flows'); el.replaceChildren(); if (!r) return;
+  const r = A.rows(A.flowWin === '12m' ? 'flows_12m' : 'flows'); el.replaceChildren(); if (!r) return;
   r.filter((x) => +x.recipients >= 1000).forEach((x) => {
     const tr = document.createElement('tr'); if (x.status !== 'live') tr.className = 'draft';
     const cells = [x.flow, null, x.stage, x.channel, x.recipients_d, x.channel === 'sms' ? '\u2014' : A.pct(+x.open_rate), (+x.click_rate).toFixed(2) + '%', (+x.unsub_rate).toFixed(2) + '%', (+x.bounce_rate).toFixed(2) + '%', A.int(+x.buyers), x.revenue_d, '$' + (+x.rpr).toFixed(2)];
@@ -134,7 +137,6 @@ dash.draw('flowsBody', (el) => {
 });
 
 /* 05 · audiences */
-A.BENCH_CLICK = 1.2;
 dash.draw('audChart', (el) => {
   const r = A.rows('audiences'); if (!r) { A.blank(el, 'audiences'); return; }
   const k = A.audMode, rows = r.slice().sort((a, b) => +b[k] - +a[k]).slice(0, 12);
@@ -143,9 +145,30 @@ dash.draw('audChart', (el) => {
   A.hbar(el, rows.map((x) => ({label: short(x.audience), value: +x[k], text: text(x), sub: A.int(+x.sends) + ' campaigns, ' + A.money(+x.revenue), color: x.kind === 'non-purchaser' ? A.C.gray : x.kind === 'loyalty' ? A.C.indigo : A.C.blue})), A.take(el), k === 'click_rate' ? {ref: A.BENCH_CLICK} : {});
 });
 
+/* 05 · campaign cadence over twelve months */
+dash.draw('cadenceChart', (el) => {
+  const r = A.rows('campaigns_monthly'); if (!r) { A.blank(el, 'campaigns_monthly'); return; }
+  const play = A.take(el);
+  const d = r.slice().sort((a, b) => (a.month < b.month ? -1 : 1)).map((x) => ({m: x.month, email: +x.email, sms: +x.sms, rec: +x.recipients, rev: +x.revenue, click: +x.click_rate, open: +x.open_rate}));
+  const f = A.frame(el, 300, {t: 14, r: 44, b: 30, l: 40});
+  const x = d3.scaleBand().domain(d.map((e) => e.m)).range([0, f.iw]).padding(0.3);
+  const y = d3.scaleLinear().domain([0, (d3.max(d, (e) => e.email + e.sms) || 1) * 1.1]).nice().range([f.ih, 0]);
+  const yc = d3.scaleLinear().domain([0, 1.2]).range([f.ih, 0]);
+  A.axes(f, x, y, A.int, A.mon);
+  f.g.append('g').attr('class', 'au-ax').selectAll('text').data([0, 0.6, 1.2]).join('text').attr('x', f.iw + 8).attr('y', (v) => yc(v)).attr('dy', '0.32em').text((v) => v.toFixed(1) + '%');
+  A.grow(f.g.append('g').selectAll('rect').data(d).join('rect').attr('x', (e) => x(e.m)).attr('width', x.bandwidth()).attr('rx', 3).attr('fill', A.C.lav), (e) => y(e.email + e.sms), (e) => f.ih - y(e.email + e.sms), f.ih, play);
+  A.grow(f.g.append('g').selectAll('rect').data(d).join('rect').attr('x', (e) => x(e.m)).attr('width', x.bandwidth()).attr('rx', 3).attr('fill', A.C.blue), (e) => y(e.email), (e) => f.ih - y(e.email), f.ih, play);
+  const xc = (e) => x(e.m) + x.bandwidth() / 2;
+  f.g.append('line').attr('x1', 0).attr('x2', f.iw).attr('y1', yc(A.BENCH_CLICK)).attr('y2', yc(A.BENCH_CLICK)).attr('stroke', A.C.fu).attr('stroke-width', 1).attr('stroke-dasharray', '4 4').attr('opacity', 0.6);
+  const path = f.g.append('path').datum(d).attr('fill', 'none').attr('stroke', A.C.fu).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round').attr('d', d3.line().x(xc).y((e) => yc(e.click)));
+  A.sweep(path, play);
+  f.g.append('g').selectAll('circle').data(d).join('circle').attr('cx', xc).attr('cy', (e) => yc(e.click)).attr('r', 3.5).attr('fill', '#fff').attr('stroke', A.C.fu).attr('stroke-width', 2);
+  A.hover(f, el, d, (i) => xc(d[i]), (e) => [A.mon(e.m), A.int(e.email) + ' email and ' + A.int(e.sms) + ' SMS campaigns to ' + A.int(e.rec), 'Campaign revenue: ' + A.money(e.rev), 'Email opens ' + e.open.toFixed(1) + '%, clicks ' + e.click.toFixed(2) + '%', 'Dashed line: the 1.2% click benchmark']);
+});
+
 /* 05 · top campaigns */
 dash.draw('topList', (el) => {
-  const r = A.rows('top_campaigns'); el.replaceChildren(); if (!r) { el.textContent = '—'; return; }
+  const r = A.rows(A.campWin === '12m' ? 'top_campaigns_12m' : 'top_campaigns'); el.replaceChildren(); if (!r) { el.textContent = '—'; return; }
   r.slice(0, 8).forEach((x, i) => {
     const a = document.createElement('a');
     if (x.creative) a.href = '#creatives-grid';

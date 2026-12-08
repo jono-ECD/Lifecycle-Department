@@ -11,14 +11,17 @@ shared with the prospect.
 | Narrative doc "INTERNAL – Makeup By Mario: audit narrative" | https://claude.ai/artifact/YJnMt1fKTNiHJMibGqVNHY (private) | sales call notes, chapter story, questions, caveats, ledger |
 | Numbers ledger | [`ledger.md`](ledger.md) | every figure with tool and window |
 | Dashboard page and script | [`dashboard/`](dashboard/) | the `index.html`, `app.js` and `fonts.css` written to the artifact store; `style.css` and `base.js` are the skill's assets |
-| Datasets | [`data/`](data/) | the files uploaded to the artifact (facts, monthly, daily, tracking, flows, welcome, audiences, top_campaigns, creatives) |
+| Datasets | [`data/`](data/) | the files uploaded to the artifact (facts, monthly, daily, tracking, flows, welcome, audiences, top_campaigns, creatives, and the twelve-month extension: flows_12m, campaigns_monthly, top_campaigns_12m) |
 | Campaign creatives | [`creatives/`](creatives/) | five 800×1000 Klaviyo template thumbnails, captured 2026-12-08 (see `data/creatives.json` for send time, template id and template updated time) |
 
 ## Window and method
 
 Standard window Nov 8 – Dec 7, 2026 (30 complete days, account timezone
 US/Eastern). Prior window Oct 9 – Nov 7; pre-sale baseline Oct 9 – Nov 20; sale
-window Nov 21 – Dec 1. Flows: 90 days to Dec 7. Monthly: Dec 2025 – Nov 2026.
+window Nov 21 – Dec 1. Flows: 90 days to Dec 7. Monthly: Dec 2025 – Nov 2026. Twelve-month
+extension: flow and campaign reports Dec 8, 2025 – Dec 7, 2026, shown on the
+page as a 90-day / twelve-month switch on the automations table and the top
+campaigns, a monthly cadence chart, and a year-against-window card.
 Headline share = Placed Order sum by `$attributed_channel` (email + SMS rows) ÷
 Placed Order sum, both by event time. Campaign and flow report revenue is by
 send date and is not comparable to the headline.

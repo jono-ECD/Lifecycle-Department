@@ -1,7 +1,7 @@
 # Numbers ledger — Makeup By Mario Klaviyo audit (first run, 2026-12-08)
 
 Account checked: Makeup By Mario, makeupbymario.com, Klaviyo `SvBFwt`, timezone US/Eastern, currency USD (get_account_details, 2026-12-08).
-Standard window: **Nov 8 – Dec 7, 2026** (30 complete days ending yesterday). Prior window: Oct 9 – Nov 7. Flows: 90 days ending Dec 7. All event-time pulls use `timezone: America/New_York`.
+Standard window: **Nov 8 – Dec 7, 2026** (30 complete days ending yesterday). Prior window: Oct 9 – Nov 7. Flows: 90 days ending Dec 7. Twelve-month extension (added later the same day): flow and campaign reports Dec 8, 2025 – Dec 7, 2026. All event-time pulls use `timezone: America/New_York`.
 
 | Figure | Value | Source | Window | Notes |
 |---|---|---|---|---|
@@ -48,3 +48,28 @@ Standard window: **Nov 8 – Dec 7, 2026** (30 complete days ending yesterday). 
 | Flow inventory (non-archived) | 82 flows: 33 live, 3 manual, 46 draft | get_flows, 2 pages | at 2026-12-08 | Ground-tagged rebuilds of cart/checkout/browse/welcome went live Nov 17–25, 2026 beside the live originals; `[OLD]` Ground copies set to draft Nov 17 |
 | Core flows status | Welcome email LIVE (+ Ground copy LIVE); Welcome SMS LIVE (+ Ground LIVE); Abandoned Checkout New/Returning LIVE (+ Ground copies LIVE); Abandoned Cart Shopify LIVE, Metric LIVE (+ Ground copies LIVE/DRAFT); Browse LIVE (+ Ground LIVE); Post-Purchase LIVE; Review Request LIVE; Winback Customer LIVE ×2, Subscriber LIVE; Replenishment ×5 LIVE; Loyalty Welcome LIVE, Tier Earned LIVE; Back in Stock DRAFT; Sunset DRAFT; Site Abandonment DRAFT ×2; Recharge subscriber flows DRAFT ×3; Loyalty referral/points reminders DRAFT ×6; Next-best-product cross-sell DRAFT | get_flows | — | |
 | Creatives captured | BFCM Day 1 AM (SQmWPD), Loyalty Early Access Day 1 AM (XwWDg8), BFCM Day 6 AM (STn23X), Holiday Kits Ethereal Duo variation A (YugMGR; A/B on clicks, B = UEXfHm), BFCM Day 5 AM "A note from Mario" (S3ScCS) | get_campaign_message → get_email_template | — | compare template `updated` vs send_time |
+
+## Twelve-month extension (get_flow_report and get_campaign_report, Dec 8, 2025 – Dec 7, 2026)
+
+Report figures are by send date, like the 30-day and 90-day report rows above, and are not comparable to the event-time headline. Rates are recipient-weighted.
+
+| Figure | Value | Source | Window | Notes |
+|---|---|---|---|---|
+| Flow revenue, 12 months | $2.19M on 2,943,210 recipients | get_flow_report by flow_id, send_channel (152 rows, 49 flow/channel groups) | Dec 8, 2025 – Dec 7, 2026 | one page, no `next` link |
+| Welcome series email, 12 months | $1.23M, 56% of flow revenue, RPR $2.37 | flow report | 12m | 518,921 recipients, open 52.7%, click 6.71%, bounce 1.10% |
+| SMS: Welcome Series Flow (sms) | $136K on 59,850 recipients, RPR $2.26, click 11.60%, bounce 0.00% | flow report | 12m | status live |
+| Email & SMS: Abandoned Checkout Flow: New (2025 ReVamp) (email) | $104K on 82,882 recipients, RPR $1.25, click 3.52%, bounce 2.62% | flow report | 12m | status live |
+| Email & SMS: Abandoned Checkout Flow: Returning (2025 ReVamp) (email) | $82K on 38,637 recipients, RPR $2.13, click 3.78%, bounce 0.33% | flow report | 12m | status live |
+| Email: Rewards by Mario ReVamp: Yotpo Loyalty Welcome (email) | $81K on 35,764 recipients, RPR $2.26, click 4.41%, bounce 0.79% | flow report | 12m | status live |
+| Email: Welcome Series Flow (2025 ReVamp) - Ground (email) | $77K on 27,387 recipients, RPR $2.82, click 8.27%, bounce 1.19% | flow report | 12m | status live |
+| Email & SMS: Browse Abandonment Flow (2025 ReVamp) (email) | $70K on 195,489 recipients, RPR $0.36, click 3.80%, bounce 0.43% | flow report | 12m | status live |
+| Email: Post-Purchase Flow (email) | $70K on 343,341 recipients, RPR $0.20, click 1.65%, bounce 0.51% | flow report | 12m | status live |
+| Draft flows that earned in the year (not superseded) | $36K across 4 flows: Back in Stock $23K (RPR $3.61, 6,441 recipients, click 11.1%), Site Abandonment ×2, launch tease ×2 | flow report + get_flows (status checked Dec 8) | 12m | all `draft` on Dec 8 |
+| Retired `[OLD]` checkout/cart copies | $121K across 6 flow/channel rows, all draft since Nov 17 | flow report | 12m | superseded by the 2025 ReVamp flows |
+| Campaigns sent, 12 months | 235 (188 email, 47 SMS) to 57.5M recipients | get_campaign_report by campaign_id, send_channel (235 rows) | 12m | one page, no `next` link |
+| Campaign revenue, 12 months | $2.67M (SMS $138K) | campaign report | 12m | send-time based |
+| Email campaign weighted rates, 12 months | open 46.4%, click 0.55%, unsub 0.16%, bounce 0.38%, spam 0.011% | recipient-weighted | 12m | click below 1.2% all year |
+| SMS campaign click, 12 months | 2.5% | recipient-weighted | 12m | |
+| Cadence | busiest Mar 2026 (41 sends), quietest full month Sep 2026 (7); Dec 2025 (24 days) and Dec 2026 (7 days) partial | campaigns_monthly.csv | 12m | monthly by send_time |
+| Top campaign of the year | F&F 2026 Early Access Day 1 AM (Loyalty Members), $155K on 310,082 recipients, RPR $0.50, click 1.47% | campaign report | Feb 27, 2026 | next: BFCM Loyalty Early Access Day 1 AM $154K; Summer Sale Day 1 AM $106K |
+| Twelve-month report totals vs event-time attribution | flows $2.19M + campaigns $2.67M = $4.86M by send date, against $5.02M attributed by event time (Dec 2025 – Nov 2026) | both | 12m | different windows and attribution bases; do not reconcile on the page |
