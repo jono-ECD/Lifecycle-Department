@@ -1,0 +1,4 @@
+/* fonts.css: ECD Display and ECD Label, served from this artifact's assets */
+@font-face {font-family:'ECD Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(/_blob/6c3d16ee6cf92914d312d6732962f21a) format('woff2')}
+@font-face {font-family:'ECD Display';font-style:italic;font-weight:400 900;font-display:swap;src:url(/_blob/a0259e0ba8b7f9f9b19e294b666f96bf) format('woff2')}
+@font-face {font-family:'ECD Label';font-style:normal;font-weight:100 900;font-display:swap;src:url(/_blob/4efa784fc20204be3792ec9f766f6ce8) format('woff2')}

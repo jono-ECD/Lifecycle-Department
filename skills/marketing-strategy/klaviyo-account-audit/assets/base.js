@@ -95,22 +95,7 @@ M.hbar = (el, items, play, opt) => {
   });
 };
 
-dash.calc('funnel_totals', {
-  inputs: ['sessions_daily'],
-  title: 'Online funnel, 30-day totals',
-  description: 'Adds up the daily Shopify session counts for each step of the online funnel.',
-  fn: (days) => {
-    const total = (col) => days.reduce((sum, d) => sum + (Number(d[col]) || 0), 0);
-    return [
-      {step: 'Sessions', count: total('sessions')},
-      {step: 'Added to cart', count: total('cart')},
-      {step: 'Reached checkout', count: total('checkout')},
-      {step: 'Completed an order', count: total('orders')},
-    ];
-  },
-});
-
-/* single figures, with a count-up on the headline tiles */
+/* A calc on a dataset the page does not ship is a fault: declare funnel_totals (sessions_daily) in the page's app.js when Shopify data is present. */
 
 /* single figures, with a count-up on the headline tiles */
 dash.draw('fact', (el) => {

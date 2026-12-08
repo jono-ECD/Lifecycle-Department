@@ -1,0 +1,674 @@
+[
+{
+"key": "window",
+"value": 0,
+"display": "Nov 8 \u2013 Dec 7, 2026",
+"label": "Standard window",
+"source": "30 complete days ending Dec 7, 2026, account timezone"
+},
+{
+"key": "total_30d",
+"value": 5588559.58,
+"display": "$5.59M",
+"label": "Store revenue",
+"source": "Klaviyo Placed Order metric aggregates, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "orders_30d",
+"value": 78623,
+"display": "78,623",
+"label": "Orders",
+"source": "Klaviyo Placed Order metric aggregates, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "aov_30d",
+"value": 71.08,
+"display": "$71.08",
+"label": "Average order",
+"source": "Klaviyo Placed Order metric aggregates, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "attributed_30d",
+"value": 1156256.65,
+"display": "$1.16M",
+"label": "Klaviyo-attributed revenue",
+"source": "Klaviyo Placed Order metric aggregates, Nov 8 \u2013 Dec 7, 2026, by attributed channel"
+},
+{
+"key": "email_30d",
+"value": 1104964.23,
+"display": "$1.10M",
+"label": "Email-attributed revenue",
+"source": "Klaviyo Placed Order metric aggregates, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "sms_30d",
+"value": 51292.42,
+"display": "$51K",
+"label": "SMS-attributed revenue",
+"source": "Klaviyo Placed Order metric aggregates, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "share_30d",
+"value": 20.69,
+"display": "20.7%",
+"label": "Attributed share",
+"source": "attributed \u00f7 total, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "email_share_30d",
+"value": 19.77,
+"display": "19.8%",
+"label": "Email share",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "sms_share_30d",
+"value": 0.92,
+"display": "0.9%",
+"label": "SMS share",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "email_aov_30d",
+"value": 110.52,
+"display": "$111",
+"label": "Email order value",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "prior_total",
+"value": 1774079.84,
+"display": "$1.77M",
+"label": "Store revenue, prior 30 days",
+"source": "Oct 9 \u2013 Nov 7, 2026"
+},
+{
+"key": "prior_attributed",
+"value": 264984.81,
+"display": "$265K",
+"label": "Attributed, prior 30 days",
+"source": "Oct 9 \u2013 Nov 7, 2026"
+},
+{
+"key": "prior_share",
+"value": 14.94,
+"display": "14.9%",
+"label": "Attributed share, prior 30 days",
+"source": "Oct 9 \u2013 Nov 7, 2026"
+},
+{
+"key": "baseline_share",
+"value": 14.38,
+"display": "14.4%",
+"label": "Attributed share before the sale",
+"source": "Oct 9 \u2013 Nov 20, 2026, 43 days"
+},
+{
+"key": "baseline_total",
+"value": 2654034.74,
+"display": "$2.65M",
+"label": "Store revenue before the sale",
+"source": "Oct 9 \u2013 Nov 20, 2026"
+},
+{
+"key": "bfcm_total",
+"value": 4099927.0,
+"display": "$4.10M",
+"label": "Store revenue, sale window",
+"source": "Nov 21 \u2013 Dec 1, 2026, 11 days"
+},
+{
+"key": "bfcm_attributed",
+"value": 984445.02,
+"display": "$984K",
+"label": "Attributed, sale window",
+"source": "Nov 21 \u2013 Dec 1, 2026"
+},
+{
+"key": "bfcm_share",
+"value": 24.01,
+"display": "24.0%",
+"label": "Attributed share, sale window",
+"source": "Nov 21 \u2013 Dec 1, 2026"
+},
+{
+"key": "peak_day",
+"value": 668580.55,
+"display": "$669K",
+"label": "Biggest day (Nov 27)",
+"source": "daily Placed Order sum, Nov 27, 2026"
+},
+{
+"key": "peak_day_share",
+"value": 18.1,
+"display": "18.1%",
+"label": "Attributed share on Nov 27",
+"source": "Nov 27, 2026"
+},
+{
+"key": "uplift30",
+"value": 520311.22,
+"display": "$520K",
+"label": "Gap to 30% in the window",
+"source": "0.30 \u00d7 store revenue \u2212 attributed, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "uplift35",
+"value": 799739.2,
+"display": "$800K",
+"label": "Gap to 35% in the window",
+"source": "0.35 \u00d7 store revenue \u2212 attributed, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "uplift30_base",
+"value": 289137,
+"display": "$289K",
+"label": "Gap to 30% in a normal 30 days",
+"source": "baseline window scaled to 30 days"
+},
+{
+"key": "uplift35_base",
+"value": 381720,
+"display": "$382K",
+"label": "Gap to 35% in a normal 30 days",
+"source": "baseline window scaled to 30 days"
+},
+{
+"key": "uplift30_year",
+"value": 3469643,
+"display": "$3.47M",
+"label": "Gap to 30%, a year of normal months",
+"source": "12 \u00d7 the baseline gap; peak months are worth more"
+},
+{
+"key": "t12_total",
+"value": 22380876.52,
+"display": "$22.38M",
+"label": "Store revenue, trailing 12 months",
+"source": "Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "t12_attributed",
+"value": 5021742.85,
+"display": "$5.02M",
+"label": "Attributed, trailing 12 months",
+"source": "Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "t12_share",
+"value": 22.44,
+"display": "22.4%",
+"label": "Attributed share, trailing 12 months",
+"source": "Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "t12_orders",
+"value": 291138,
+"display": "291,138",
+"label": "Orders, trailing 12 months",
+"source": "Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "t12_aov",
+"value": 76.87,
+"display": "$76.87",
+"label": "Average order, trailing 12 months",
+"source": "Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "best_month",
+"value": 35.1,
+"display": "35.1%",
+"label": "Best month (Feb 2026)",
+"source": "monthly attributed share"
+},
+{
+"key": "low_month",
+"value": 16.6,
+"display": "16.6%",
+"label": "Lowest months (Aug and Sep 2026)",
+"source": "monthly attributed share"
+},
+{
+"key": "active_profiles",
+"value": 965059,
+"display": "965,059",
+"label": "Active profiles",
+"source": "Klaviyo billing usage, Dec 8, 2026"
+},
+{
+"key": "plan_cap",
+"value": 970000,
+"display": "970,000",
+"label": "Plan cap",
+"source": "Klaviyo billing usage, Dec 8, 2026"
+},
+{
+"key": "profiles_pct",
+"value": 99.5,
+"display": "99.5%",
+"label": "Of the plan used",
+"source": "active \u00f7 cap"
+},
+{
+"key": "new_email_12m",
+"value": 259792,
+"display": "259,792",
+"label": "New email subscribers, 12 months",
+"source": "Subscribed to Email Marketing, Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "unsub_email_12m",
+"value": 111764,
+"display": "111,764",
+"label": "Email unsubscribes, 12 months",
+"source": "Unsubscribed from Email Marketing, Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "net_email_12m",
+"value": 148028,
+"display": "148,028",
+"label": "Net email growth, 12 months",
+"source": "new \u2212 unsubscribed"
+},
+{
+"key": "new_email_nov",
+"value": 49068,
+"display": "49,068",
+"label": "New email subscribers in November",
+"source": "Nov 2026"
+},
+{
+"key": "unsub_email_nov",
+"value": 15833,
+"display": "15,833",
+"label": "Email unsubscribes in November",
+"source": "Nov 2026"
+},
+{
+"key": "new_sms_12m",
+"value": 21720,
+"display": "21,720",
+"label": "New SMS subscribers, 12 months",
+"source": "Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "unsub_sms_12m",
+"value": 19210,
+"display": "19,210",
+"label": "SMS unsubscribes, 12 months",
+"source": "Dec 2025 \u2013 Nov 2026"
+},
+{
+"key": "form_kits_rate",
+"value": 4.4,
+"display": "4.4%",
+"label": "Holiday Kits sign-up form, submit rate",
+"source": "query_form_values, last 30 days, 88,645 views"
+},
+{
+"key": "form_kits_views",
+"value": 88645,
+"display": "88,645",
+"label": "Holiday Kits form views",
+"source": "last 30 days"
+},
+{
+"key": "form_bfcm_rate",
+"value": 9.5,
+"display": "9.5%",
+"label": "BFCM sign-up form, submit rate",
+"source": "query_form_values, last 30 days"
+},
+{
+"key": "form_holiday_rate",
+"value": 9.0,
+"display": "9.0%",
+"label": "Holiday 15% form, submit rate",
+"source": "query_form_values, last 30 days; live since Dec 5"
+},
+{
+"key": "flows_total",
+"value": 82,
+"display": "82",
+"label": "Automations in the account",
+"source": "get_flows, not archived, Dec 8, 2026"
+},
+{
+"key": "flows_live",
+"value": 33,
+"display": "33",
+"label": "Live",
+"source": "get_flows"
+},
+{
+"key": "flows_draft",
+"value": 46,
+"display": "46",
+"label": "Draft",
+"source": "get_flows"
+},
+{
+"key": "flows_manual",
+"value": 3,
+"display": "3",
+"label": "Manual",
+"source": "get_flows"
+},
+{
+"key": "flow_rev_90d",
+"value": 667757,
+"display": "$668K",
+"label": "Flow revenue, 90 days",
+"source": "get_flow_report, Sep 9 \u2013 Dec 7, 2026"
+},
+{
+"key": "flow_recipients_90d",
+"value": 966461,
+"display": "966,461",
+"label": "Flow messages delivered, 90 days",
+"source": "get_flow_report, Sep 9 \u2013 Dec 7, 2026"
+},
+{
+"key": "welcome_rev",
+"value": 422663,
+"display": "$423K",
+"label": "Welcome series revenue, 90 days",
+"source": "get_flow_report"
+},
+{
+"key": "welcome_share",
+"value": 63.3,
+"display": "63%",
+"label": "Of all flow revenue",
+"source": "423K \u00f7 668K"
+},
+{
+"key": "welcome_rpr",
+"value": 2.36,
+"display": "$2.36",
+"label": "Welcome revenue per recipient",
+"source": "get_flow_report, 90 days"
+},
+{
+"key": "welcome_click",
+"value": 6.1,
+"display": "6.1%",
+"label": "Welcome click rate",
+"source": "get_flow_report, 90 days"
+},
+{
+"key": "welcome_open",
+"value": 51.2,
+"display": "51.2%",
+"label": "Welcome open rate",
+"source": "get_flow_report, 90 days"
+},
+{
+"key": "checkout_new_rev",
+"value": 35763,
+"display": "$36K",
+"label": "Abandoned checkout (new) revenue, 90 days",
+"source": "get_flow_report"
+},
+{
+"key": "checkout_new_bounce",
+"value": 3.39,
+"display": "3.4%",
+"label": "Abandoned checkout (new) bounce rate",
+"source": "get_flow_report, 90 days"
+},
+{
+"key": "checkout_msg_bounce",
+"value": 7.82,
+"display": "7.8%",
+"label": "Bounce on its busiest message",
+"source": "flow message RuGexm, 12,197 recipients"
+},
+{
+"key": "postpurchase_rpr",
+"value": 0.1,
+"display": "$0.10",
+"label": "Post-purchase revenue per recipient",
+"source": "get_flow_report, 90 days"
+},
+{
+"key": "postpurchase_open",
+"value": 24.6,
+"display": "24.6%",
+"label": "Post-purchase open rate",
+"source": "get_flow_report, 90 days"
+},
+{
+"key": "postpurchase_recipients",
+"value": 143509,
+"display": "143,509",
+"label": "Post-purchase messages, 90 days",
+"source": "get_flow_report"
+},
+{
+"key": "winback_recipients",
+"value": 176991,
+"display": "176,991",
+"label": "Customer winback (Ground) messages, 90 days",
+"source": "get_flow_report"
+},
+{
+"key": "winback_rev",
+"value": 1299,
+"display": "$1,299",
+"label": "Customer winback (Ground) revenue, 90 days",
+"source": "get_flow_report"
+},
+{
+"key": "winback_click",
+"value": 0.15,
+"display": "0.15%",
+"label": "Customer winback (Ground) click rate",
+"source": "get_flow_report"
+},
+{
+"key": "campaigns_30d",
+"value": 40,
+"display": "40",
+"label": "Campaigns sent",
+"source": "get_campaign_report, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "campaigns_email",
+"value": 29,
+"display": "29",
+"label": "Email campaigns",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "campaigns_sms",
+"value": 11,
+"display": "11",
+"label": "SMS campaigns",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "campaign_rev_30d",
+"value": 2673394,
+"display": "$2.67M",
+"label": "Campaign revenue (Klaviyo report)",
+"source": "get_campaign_report, Nov 8 \u2013 Dec 7, 2026; send-time based"
+},
+{
+"key": "campaign_recipients_30d",
+"value": 29351799,
+"display": "29.4M",
+"label": "Campaign messages sent",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "camp_open",
+"value": 46.1,
+"display": "46.1%",
+"label": "Email campaign open rate",
+"source": "recipient-weighted, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "camp_click",
+"value": 0.68,
+"display": "0.68%",
+"label": "Email campaign click rate",
+"source": "recipient-weighted, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "camp_unsub",
+"value": 0.15,
+"display": "0.15%",
+"label": "Email campaign unsubscribe rate",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "camp_bounce",
+"value": 0.39,
+"display": "0.39%",
+"label": "Email campaign bounce rate",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "camp_spam",
+"value": 0.006,
+"display": "0.006%",
+"label": "Email campaign spam rate",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "sms_click",
+"value": 1.82,
+"display": "1.8%",
+"label": "SMS campaign click rate",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "sms_campaign_rev",
+"value": 31763,
+"display": "$32K",
+"label": "SMS campaign revenue (report)",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "largest_send",
+"value": 2712403,
+"display": "2.71M",
+"label": "Largest email send",
+"source": "BFCM Day 9 AM, Nov 30"
+},
+{
+"key": "median_send",
+"value": 754522,
+"display": "755K",
+"label": "Typical email send",
+"source": "median of 29 email campaigns"
+},
+{
+"key": "top_campaign_rev",
+"value": 418240,
+"display": "$418K",
+"label": "Top campaign: BFCM Day 1 AM",
+"source": "Nov 22, 2.62M recipients"
+},
+{
+"key": "top_campaign_rpr",
+"value": 0.16,
+"display": "$0.16",
+"label": "Revenue per recipient, Day 1 AM",
+"source": "Nov 22"
+},
+{
+"key": "loyalty_ea_rev",
+"value": 305212,
+"display": "$305K",
+"label": "Loyalty early access, Day 1 AM",
+"source": "Nov 21, 910K recipients"
+},
+{
+"key": "loyalty_ea_rpr",
+"value": 0.34,
+"display": "$0.34",
+"label": "Revenue per recipient, loyalty early access",
+"source": "Nov 21"
+},
+{
+"key": "np_recipients",
+"value": 9639779,
+"display": "9.6M",
+"label": "Messages to 180\u2013365 day non-purchaser tiers",
+"source": "campaign audience rows, Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "np_rev",
+"value": 263751,
+"display": "$264K",
+"label": "Revenue from those tiers",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "np_rpr",
+"value": 0.03,
+"display": "$0.03",
+"label": "Revenue per message, those tiers",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "champions_rpr",
+"value": 0.4,
+"display": "$0.40",
+"label": "Revenue per message, RFM Champions",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "loyalty_rpr",
+"value": 0.23,
+"display": "$0.23",
+"label": "Revenue per message, loyalty members",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "purchaser30_rpr",
+"value": 0.34,
+"display": "$0.34",
+"label": "Revenue per message, 30-day purchasers",
+"source": "Nov 8 \u2013 Dec 7, 2026"
+},
+{
+"key": "checkout_shopify",
+"value": 101439,
+"display": "101,439",
+"label": "Checkouts started, Shopify metric",
+"source": "8 weeks, Oct 5 \u2013 Nov 29, 2026"
+},
+{
+"key": "checkout_ground",
+"value": 181871,
+"display": "181,871",
+"label": "Checkouts started, Ground metric",
+"source": "8 weeks, Oct 5 \u2013 Nov 29, 2026"
+},
+{
+"key": "checkout_triple",
+"value": 128286,
+"display": "128,286",
+"label": "Checkouts started, Triple Whale metric",
+"source": "8 weeks, Oct 5 \u2013 Nov 29, 2026"
+},
+{
+"key": "checkout_ratio",
+"value": 1.79,
+"display": "1.8\u00d7",
+"label": "Ground count vs Shopify count",
+"source": "same 8 weeks"
+},
+{
+"key": "integrations",
+"value": 8,
+"display": "8",
+"label": "Tracking sources feeding metrics",
+"source": "get_metrics: Shopify, API/Ground, Octane AI, Recharge, Triple Whale, Typeform, Meta Ads, Klaviyo"
+}
+]

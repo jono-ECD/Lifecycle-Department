@@ -16,7 +16,7 @@ journey`. It starts private. Then write, in this order:
 |---|---|
 | `dash/meta` | `{title}` |
 | `datasets/<id>` | One document per dataset below, every one `fixed: true` with `updated: {at, by}` |
-| `files/fonts.css`, `files/style.css`, `files/base.js` | Copied verbatim from `assets/` in this folder |
+| `files/fonts.css`, `files/style.css`, `files/base.js` | `style.css` and `base.js` verbatim from `assets/`; `fonts.css` built from the uploaded font assets (section 1 below) |
 | `files/index.html` | The page, opening with `<meta name="dash-one-writer">` and the two stylesheet links, wrapped in `<div class="au" id="au">` |
 | `files/app.js` | This audit's charts; loaded after `base.js` |
 
@@ -26,7 +26,11 @@ The ECD cover logo is copied from the MAC Collection reference audit with
 `copy_asset` (asset id `d92abc26debfeb6136d74ba8f84218e8`); if that copy is
 refused, ask the strategist for the logo file and upload it.
 
-A store document holds at most 256 KB; `fonts.css` is 110 KB and fits.
+A store document holds at most 256 KB, but one `db_write` call is capped at 64 KB
+of arguments, so the 110 KB `fonts.css` cannot be written as it is. Upload the
+three woff2 files from `assets/fonts/` with `upload_asset` and write a `fonts.css`
+whose `@font-face` rules point at their `/_blob/<id>` urls (about 1 KB). The
+page's own `index.html` and `app.js` must each stay under 64 KB as well.
 
 ## 2. Chapters
 
@@ -114,6 +118,18 @@ examples for line, bar, grouped-bar, funnel and cohort charts. Lift the shapes,
 not the numbers.
 
 ## 7. Checking
+
+`check` and `runs` are written only while someone has the dashboard open. When
+nobody does, nothing judges the page, so check it yourself before hand-over:
+
+1. Cross-check the files against the data: every `data-key` in `index.html`
+   exists in `facts.json`, every `data-source` names a dataset, every
+   `data-draw` has a `dash.draw`, and every column a draw reads exists in its
+   file. `node --check` both scripts.
+2. Run the draws locally: `assets/harness/` holds a stub `dash` runtime and a
+   Playwright runner that serve the page with `d3` from npm, open it at 1200 px
+   and 400 px, click through every stage, and report console errors, blank marks
+   and whether each creative loaded. Look at the screenshots.
 
 After each write read `data/users/me/check` and `runs`. A mark that disagrees
 with its cell, a dataset whose columns the script does not read, or a creative

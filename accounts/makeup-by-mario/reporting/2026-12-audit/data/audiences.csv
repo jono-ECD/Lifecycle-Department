@@ -1,0 +1,23 @@
+audience,kind,sends,recipients,open_rate,click_rate,unsub_rate,buyers,revenue,rpr
+180d Engaged (Non-Purchaser) (KL),non-purchaser,23,4211071,53.657,0.505,0.141,1120,125045.4,0.03
+270d Engaged (Non-Purchaser) (KL),non-purchaser,16,3314035,51.42,0.497,0.141,685,78233.92,0.024
+90d Engaged (Non-Purchaser) (KL),non-purchaser,25,2978124,40.962,0.724,0.184,1296,144020.2,0.048
+365d Engaged (Non-Purchaser) (KL),non-purchaser,9,2114673,47.675,0.521,0.122,561,60471.87,0.029
+All Email Subscribers (Explicitly Subscribed),other,3,1789847,37.063,0.482,0.108,900,118637.0,0.066
+30d Engaged (Non-Purchaser) (KL),non-purchaser,19,1658866,43.878,0.906,0.197,1047,112503.17,0.068
+"All Loyalty Members: Email: Bronze, Silver and Gold (2Y Engaged Can Receive Emails)",loyalty,3,1583736,40.361,0.93,0.09,1971,283235.37,0.179
+365d Engaged (Purchaser) (KL),purchaser,17,1567312,50.506,0.715,0.171,1507,199426.62,0.127
+270d Engaged (Purchaser) (KL),purchaser,23,1299780,51.146,0.795,0.212,1535,201177.61,0.155
+"All Loyalty Members: Email: Bronze, Silver and Gold (Subscribed)",loyalty,3,1140492,40.313,1.125,0.066,1821,268483.89,0.235
+545d Engaged (Purchaser) (KL),purchaser,9,1064871,48.794,0.741,0.157,1108,144565.15,0.136
+730d Engaged (Non-Purchaser) (KL),non-purchaser,3,928821,42.625,0.436,0.095,253,26662.27,0.029
+730d Engaged (Purchaser) (KL),purchaser,6,922927,47.866,0.706,0.144,847,115643.27,0.125
+545d Engaged (Non-Purchaser) (KL),non-purchaser,3,918099,41.403,0.471,0.097,292,30942.01,0.034
+180d Engaged (Purchaser) (KL),purchaser,23,682197,50.029,1.064,0.287,1205,167357.59,0.245
+Holiday 2025: Purchasers,purchaser,14,677058,36.774,0.462,0.094,619,96232.84,0.142
+90d Engaged (Purchaser) (KL),purchaser,25,552506,44.847,0.974,0.419,882,118587.34,0.215
+Deal seekers,other,16,357740,34.099,0.595,0.081,448,73667.91,0.206
+RFM - Champions,loyalty,16,276702,38.665,0.821,0.092,601,110845.84,0.401
+30d Engaged (Purchaser) (KL),purchaser,23,234854,48.716,1.498,0.628,551,80246.57,0.342
+RFM - Loyal,loyalty,15,162531,37.82,0.585,0.067,198,22439.19,0.138
+Evergreen Targeting: Brushes and Tools,other,1,105746,37.922,0.682,0.085,91,11315.42,0.107

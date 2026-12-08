@@ -30,6 +30,13 @@ Which business actions map to which verified capabilities.
 | Read a campaign message's variation (`include: campaign-variations` gives channel, subject, `template_id`) | `Klaviyo` (Makeup By Mario) | `get_campaign_message` | read | 2026-12-08 |
 | Read a template's `html` and `screenshot_url` | `Klaviyo` (Makeup By Mario) | `get_email_template` | read | 2026-12-08 |
 | Render template HTML to a full-page PNG | local Playwright (`skills/marketing-strategy/klaviyo-account-audit/render-email.js`) | — | local | 2026-12-08 |
+| Placed Order sums by day, month and `$attributed_channel` (`timezone` set to the account's) | `Klaviyo` (Makeup By Mario) | `query_metric_aggregates` | read | 2026-12-08 |
+| Flow performance, 90 days, grouped by flow, message and channel | `Klaviyo` (Makeup By Mario) | `get_flow_report` | read | 2026-12-08 |
+| Campaign performance with included and excluded audiences (`group_by_audience`) | `Klaviyo` (Makeup By Mario) | `get_campaign_report` | read | 2026-12-08 |
+| Full flow inventory (two pages of 50, cursor) | `Klaviyo` (Makeup By Mario) | `get_flows` | read | 2026-12-08 |
+| Active profiles against plan cap | `Klaviyo` (Makeup By Mario) | `get_billing_usage` | read | 2026-12-08 |
+| Metric list with integrations | `Klaviyo` (Makeup By Mario) | `get_metrics` | read | 2026-12-08 |
+| Forms and their 30-day views and submits | `Klaviyo` (Makeup By Mario) | `get_forms`, `query_form_values` | read | 2026-12-08 |
 
 Used to confirm the Klaviyo account IDs in `accounts/registry.yml` for
 Blessed Botanicals (`RaFbmF`), Lazy Leaf (`RQeWJs`) and Makeup By Mario
@@ -78,7 +85,6 @@ Not verified. Listed because workflows reference them, **not** because they work
 
 | Action | Kind | Blocker |
 |---|---|---|
-| Read flow performance | read | Unexercised |
 | Read profiles | read | Unexercised |
 | Create a DnD email template | **create** | Unexercised; needs `agent_access: draft` |
 | Upload an image from a URL | **create** | Unexercised; needs `agent_access: draft` |

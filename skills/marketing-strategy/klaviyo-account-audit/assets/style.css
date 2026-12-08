@@ -205,3 +205,6 @@ img.au-shot{display:block;width:100%;height:auto;object-fit:cover;object-positio
 .au-later{margin-top:16px;background:var(--lav);box-shadow:none;border-top:4px solid var(--lav2)}
 .au-tier a,.au-addon a{color:var(--b);font-weight:700}
 .au-addon{margin:18px 0 0;font-size:.92rem;color:var(--mute)}
+.au-shot-tall{aspect-ratio:4/5}
+.au-shots.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.au-kpi span b{display:inline;font-family:inherit;font-size:inherit;line-height:inherit;font-weight:700;color:var(--b)}

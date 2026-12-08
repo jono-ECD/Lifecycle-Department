@@ -3,7 +3,7 @@
 - ID: `marketing-strategy.klaviyo-account-audit`
 - Owner: _unassigned_
 - Status: draft
-- Version: 0.1.0
+- Version: 0.1.1
 - Last reviewed: _never_
 
 ## Purpose
@@ -122,12 +122,16 @@ For each campaign:
    variation's `definition.details`: channel, subject, preview text and
    `template_id`. SMS variations have a body, not a template; quote the body
    instead of screenshotting.
-3. `get_email_template` with `fields_template: ["name", "updated", "html",
-   "screenshot_url"]`.
+3. `get_email_template` with `fields_template: ["name", "updated",
+   "screenshot_url"]` first. Ask for `html` only when the full render is needed,
+   one template per call, and save it to disk straight away: each template's
+   `html` comes back inline at about 30 KB, so five templates requested together
+   cost more context than the rest of the audit.
 4. Capture, one of two routes, and write which in the ledger:
    - **Quick:** download `screenshot_url` with curl at once. It is Klaviyo's own
      thumbnail, 800×1000 px, the top of the email, and the presigned link
-     expires within a day. Good for a campaign grid.
+     expires within a day. Good for a campaign grid, and enough for the first
+     pass of most audits.
    - **Full:** save `html` to a file and run `render-email.js` (in this folder)
      for a full-page PNG. Use it when the point is the whole email (creative
      overhaul, journey emails). The script prints any image that failed to load;
@@ -329,3 +333,4 @@ tone, never reuse their numbers, names or assets in another account.
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-08 | Created from the MAC Collection and Party Expert audits and the `klaviyo-audit` plugin skill's data method. Added campaign creative capture (Stage 2) and the dashboard blueprint. |
+| 0.1.1 | 2026-12-08 | First run on Makeup By Mario (`accounts/makeup-by-mario/reporting/2026-12-audit/`). Stage 2: request `screenshot_url` before `html`. Blueprint: fonts served as assets, `funnel_totals` calc moved out of `base.js`, local harness for checking draws before anyone opens the page. |
