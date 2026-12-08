@@ -101,9 +101,14 @@ Fixed methods, so two runs on the same account give the same numbers.
    status; a flow that appears in the year but not the 90 days needs its status
    looked up by name (`contains(name,"…")`), never guessed.
 6. **Campaigns.** `get_campaign_report` for the 30 and 90 day windows, same
-   statistics. Note count per channel, audience reuse, exclusions, largest and
-   typical recipient counts, and the top campaigns by attributed revenue. Group
-   results by the audience sent to. Then the trailing twelve months grouped by
+   statistics, grouped by campaign id and channel: that is where counts, send
+   sizes, revenue and weighted rates come from. Audience rows (`group_name` or
+   `group_by_audience`) overlap, since one profile sits in several included
+   audiences and nested tiers contain each other, so they are read per audience
+   for reuse and return and **never summed** into a total. A send larger than the
+   account's active profiles is the tell. Note count per channel, audience
+   reuse, exclusions, largest and typical recipient counts, and the top campaigns
+   by attributed revenue. Then the trailing twelve months grouped by
    campaign id and channel (no audience grouping; one call is usually one
    page): cadence by send month, weighted rates for the year, and the top sends
    of the year. The twelve-month view is a labelled extension, never the
@@ -347,5 +352,5 @@ tone, never reuse their numbers, names or assets in another account.
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-08 | Created from the MAC Collection and Party Expert audits and the `klaviyo-audit` plugin skill's data method. Added campaign creative capture (Stage 2) and the dashboard blueprint. |
-| 0.1.2 | 2026-12-08 | Twelve-month extension of the flow and campaign reports (Stage 1 steps 5 and 6; blueprint datasets `flows_12m`, `campaigns_monthly`, `top_campaigns_12m` and the window switch). Stage 6: a fresh agent QAs the artifact before hand-off. |
+| 0.1.2 | 2026-12-08 | Campaign totals come from the per-campaign grouping; audience rows are never summed (found by the QA pass on the first run). Twelve-month extension of the flow and campaign reports (Stage 1 steps 5 and 6; blueprint datasets `flows_12m`, `campaigns_monthly`, `top_campaigns_12m` and the window switch). Stage 6: a fresh agent QAs the artifact before hand-off. |
 | 0.1.1 | 2026-12-08 | First run on Makeup By Mario (`accounts/makeup-by-mario/reporting/2026-12-audit/`). Stage 2: request `screenshot_url` before `html`. Blueprint: fonts served as assets, `funnel_totals` calc moved out of `base.js`, local harness for checking draws before anyone opens the page. |
