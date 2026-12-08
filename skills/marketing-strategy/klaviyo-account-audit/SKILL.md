@@ -3,8 +3,8 @@
 - ID: `marketing-strategy.klaviyo-account-audit`
 - Owner: _unassigned_
 - Status: draft
-- Version: 0.1.1
-- Last reviewed: _never_
+- Version: 0.1.2
+- Last reviewed: 2026-12-08
 
 ## Purpose
 
@@ -95,10 +95,20 @@ Fixed methods, so two runs on the same account give the same numbers.
    revenue_per_recipient`, grouped by flow id and channel; by flow message id
    for the welcome series and any outlier. If the report has more pages than you
    can fetch, say so and limit per-flow claims to flows you have data for.
+   Then the same report for the trailing twelve months (the `timeframe` takes
+   up to a year): it shows which drafts earned money while they were live and
+   which retired copies the rebuilds replaced. Join its rows to the `get_flows`
+   status; a flow that appears in the year but not the 90 days needs its status
+   looked up by name (`contains(name,"…")`), never guessed.
 6. **Campaigns.** `get_campaign_report` for the 30 and 90 day windows, same
    statistics. Note count per channel, audience reuse, exclusions, largest and
    typical recipient counts, and the top campaigns by attributed revenue. Group
-   results by the audience sent to.
+   results by the audience sent to. Then the trailing twelve months grouped by
+   campaign id and channel (no audience grouping; one call is usually one
+   page): cadence by send month, weighted rates for the year, and the top sends
+   of the year. The twelve-month view is a labelled extension, never the
+   headline: the page shows it as a switch beside the 90-day table and the top
+   campaigns, a cadence chart, and a year-against-window card.
 7. **Deliverability.** Weighted rates from the campaign and flow reports. The
    Deliverability Hub score is not in the API: ask the strategist or mark
    `[VERIFY]`.
@@ -215,6 +225,10 @@ strategist's script, never shared with the client. Structure:
       throughout.
 - [ ] Every figure in the artifact and the doc is in the ledger with tool and
       exact date range; the page's `runs` lists no mark that disagrees.
+- [ ] A fresh agent has QA'd the artifact against the blueprint's section 7 list
+      (bindings, numbers against the ledger, window labels, rendering at 1200
+      and 400 px, framing, placeholders, leaks) and its findings are fixed or
+      recorded in the README.
 - [ ] Headline share computed with the fixed method and marked for dashboard
       check.
 - [ ] Every creative in the page is in the `creatives` dataset with its route
@@ -333,4 +347,5 @@ tone, never reuse their numbers, names or assets in another account.
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-08 | Created from the MAC Collection and Party Expert audits and the `klaviyo-audit` plugin skill's data method. Added campaign creative capture (Stage 2) and the dashboard blueprint. |
+| 0.1.2 | 2026-12-08 | Twelve-month extension of the flow and campaign reports (Stage 1 steps 5 and 6; blueprint datasets `flows_12m`, `campaigns_monthly`, `top_campaigns_12m` and the window switch). Stage 6: a fresh agent QAs the artifact before hand-off. |
 | 0.1.1 | 2026-12-08 | First run on Makeup By Mario (`accounts/makeup-by-mario/reporting/2026-12-audit/`). Stage 2: request `screenshot_url` before `html`. Blueprint: fonts served as assets, `funnel_totals` calc moved out of `base.js`, local harness for checking draws before anyone opens the page. |

@@ -64,6 +64,9 @@ story needs. Every numeric column is a number in the file; display strings get a
 | `welcome` | Welcome series by email | csv | `email`, `recipients`, `open_rate`, `click_rate`, `revenue` |
 | `audiences` | Campaign results by audience | csv | `audience`, `sends`, `recipients`, `open_rate`, `click_rate`, `revenue` |
 | `top_campaigns` | Top campaigns in the window | csv | `rank`, `campaign`, `sent`, `audience`, `recipients`, `open_rate`, `click_rate`, `revenue`, `creative` (id into `creatives`, or empty) |
+| `flows_12m` | Automations, twelve months | json rows | same columns as `flows`; status from `get_flows` on the pull date. Shown through a `.au-seg` switch (`data-set="flowWin"`, values `90` / `12m`) on the automations table; the `<tbody>` lists both ids in `data-source` |
+| `campaigns_monthly` | Campaign cadence by month | csv | `month`, `email`, `sms` (counts), `recipients`, `revenue`, `email_recipients`, `open_rate`, `click_rate`, `unsub_rate`, `bounce_rate`, `spam_rate` (email, recipient-weighted). Drawn by `cadenceChart`: stacked send counts with the click line against the 1.2% benchmark; say which months are partial |
+| `top_campaigns_12m` | Top campaigns, twelve months | csv | `rank`, `campaign`, `sent` (YYYY-MM-DD), `channel`, `recipients`, `open_rate`, `click_rate`, `buyers`, `revenue`, `rpr`; no `creative` column. Switch `campWin` (`30` / `12m`) on the top list |
 | `creatives` | Campaign creatives captured from Klaviyo | json rows | `id`, `campaign`, `sent_at`, `channel`, `subject`, `template_id`, `template_updated`, `route` (`thumbnail` or `render`), `captured_at`, `url` (`/_blob/…`), `revenue` |
 | `lists` | List and segment sizes | csv | `name`, `kind`, `count`, `used_by_sends` |
 | `customers` (Shopify) | Customers by order count and recency | csv | `bucket`, `kind` (`orders` or `recency`), `customers` |
@@ -118,6 +121,20 @@ examples for line, bar, grouped-bar, funnel and cohort charts. Lift the shapes,
 not the numbers.
 
 ## 7. Checking
+
+Before hand-off, spawn a fresh agent (general-purpose, no edits) to QA the
+artifact with this brief: the slug and how to read `files/*` and `datasets/*`
+(`db_list`, `db_get as_file`), the repo copies under the account folder, the
+harness directory, and the checks in order: (1) every `data-key` exists in
+facts, every `data-source` has a dataset, every `data-draw` a function, every
+column a draw reads exists in each dataset of a toggle; (2) every figure in prose
+and tiles agrees with its `value`, the ledger and the data, including ordering
+and superlative claims; (3) window labels cannot be misread across the 30-day,
+90-day and twelve-month views; (4) harness run, 400 px screenshot, both states of
+every toggle, images load; (5) opportunity framing, placeholders only on pricing
+and the debrief date, no other client, no credentials or personal data, no model
+names; (6) alt text, aria on toggles and charts. It returns a ranked list with
+evidence; fix blockers and should-fixes, record what was left in the README.
 
 `check` and `runs` are written only while someone has the dashboard open. When
 nobody does, nothing judges the page, so check it yourself before hand-over:
