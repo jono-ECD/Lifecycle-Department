@@ -25,10 +25,33 @@ Which business actions map to which verified capabilities.
 | Read store metadata | `Shopify` (store `getblessedbotanicals.com`) | `get-shop-info` | read | 2026-10-12 |
 | Search and read collections with products | `Shopify` | `search_collections`, `get-collection` | read | 2026-10-12 |
 | Campaign performance for one client | `Hiro Analytics` | `get_campaigns` | read | 2026-10-12 |
+| Read Klaviyo account metadata | `Klaviyo` (Makeup By Mario) | `get_account_details` | read | 2026-12-08 |
+| List campaigns with their messages (`archived` filter, `include: campaign-messages`) | `Klaviyo` (Makeup By Mario) | `get_campaigns` | read | 2026-12-08 |
+| Read a campaign message's variation (`include: campaign-variations` gives channel, subject, `template_id`) | `Klaviyo` (Makeup By Mario) | `get_campaign_message` | read | 2026-12-08 |
+| Read a template's `html` and `screenshot_url` | `Klaviyo` (Makeup By Mario) | `get_email_template` | read | 2026-12-08 |
+| Render template HTML to a full-page PNG | local Playwright (`skills/marketing-strategy/klaviyo-account-audit/render-email.js`) | — | local | 2026-12-08 |
 
 Used to confirm the Klaviyo account IDs in `accounts/registry.yml` for
-Blessed Botanicals (`RaFbmF`) and Lazy Leaf (`RQeWJs`), and to build
-`accounts/blessed-botanicals/context/design-system.md`.
+Blessed Botanicals (`RaFbmF`), Lazy Leaf (`RQeWJs`) and Makeup By Mario
+(`SvBFwt`), and to build `accounts/blessed-botanicals/context/design-system.md`.
+
+Notes from exercising the campaign screenshot path (2026-12-08):
+
+- Campaign → creative takes three reads: `get_campaigns` (the message id),
+  `get_campaign_message` with `include: ["campaign-variations"]` (the variation's
+  `definition.details.template_id`, channel, subject), then `get_email_template`.
+- `get_email_template` returns two usable things. `screenshot_url` is Klaviyo's
+  own thumbnail: a presigned S3 link, 800×1000 px, the top of the email only,
+  expiring within a day — download it at once. `html` is the full compiled
+  template; rendering it locally with Playwright (`--no-sandbox`, proxy taken
+  from `HTTPS_PROXY`) gives a full-page PNG, and the image hosts
+  (`cdn.klaviyomail.com`, `d3k81ch9hvuctc.cloudfront.net`, `cdn.shopify.com`)
+  loaded through the session proxy.
+- The HTML is the template as it is **now**. Templates are reused across sends,
+  so compare the template's `updated` with the message's `send_time` before
+  calling a screenshot "the email they sent".
+- Template tags (`{% unsubscribe_link %}`, product blocks) are unresolved in raw
+  `html`. `render_email_template` resolves them but is rate-limited (3/s, 60/min).
 
 Notes from exercising the template reads:
 
@@ -67,8 +90,8 @@ Not verified. Listed because workflows reference them, **not** because they work
 
 ## Connector coverage
 
-Three of five accounts in the registry have no connector. Any workflow that reads
-live data runs for Blessed Botanicals and Lazy Leaf only. Check
+Three of six accounts in the registry have no connector. Any workflow that reads
+live data runs for Blessed Botanicals, Lazy Leaf and Makeup By Mario only. Check
 `accounts/registry.yml` before promising analysis, reporting, or live QA.
 
 Connectors are also present for accounts **not** in this registry (Celtic Sea Salt,

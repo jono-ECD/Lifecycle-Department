@@ -21,14 +21,15 @@ it by slug. Nothing else in this repository should contain a hardcoded account I
 | [Something Borrowed Blooms](something-borrowed-blooms/) | `something-borrowed-blooms` | `SmTYz2` | ⚠️ | ❌ | ❌ |
 | [Bad Boy Mower Parts](bad-boy-mower-parts/) | `bad-boy-mower-parts` | `UwjazH` | ⚠️ | ❌ | ❌ |
 | [Lazy Leaf](lazy-leaf/) | `lazy-leaf` | `RQeWJs` | ✅ | ✅ | ❌ |
+| [Makeup By Mario](makeup-by-mario/) | `makeup-by-mario` | `SvBFwt` | ✅ | ✅ | ❌ |
 <!-- END:generated:account-index -->
 
 **Verified** = account ID confirmed against the live Klaviyo API (2026-09-20).
 ⚠️ = supplied by a human, not yet confirmed. Treat as provisional.
 
-**Read the access columns before promising automation.** Three of five accounts
+**Read the access columns before promising automation.** Three of six accounts
 have no data connector. Any workflow that pulls live data — reporting, growth
-analysis, QA against live flows — runs for Blessed Botanicals and Lazy Leaf only.
+analysis, QA against live flows — runs for Blessed Botanicals, Lazy Leaf and Makeup By Mario only.
 See [`../integrations/mcp/tool-map.md`](../integrations/mcp/tool-map.md) for which
 capabilities are actually verified.
 

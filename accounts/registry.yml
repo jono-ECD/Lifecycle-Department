@@ -97,3 +97,18 @@ accounts:
       klaviyo_mcp: "Klaviyo - Lazy Leaf"
       hiro_client_id: null
     status: active
+
+  - slug: makeup-by-mario
+    name: Makeup By Mario
+    klaviyo_account_id: SvBFwt
+    verified: true  # confirmed via get_account_details on 2026-12-08
+    website: makeupbymario.com
+    industry: Ecommerce, Health & Beauty, Makeup
+    timezone: US/Eastern  # as the accounts endpoint returns it
+    currency: USD
+    owner: null  # audit prospect; repo authorizer not yet named
+    agent_access: read_only
+    access:
+      klaviyo_mcp: "Klaviyo"   # the un-suffixed connector; verify identity before use
+      hiro_client_id: null
+    status: active
